@@ -54,6 +54,7 @@ self-verifies: pinned line count, pinned word and character counts, and
 a byte-for-byte read-back round trip. Deterministic, stdlib only.
 """
 
+from os import environ
 from pathlib import Path
 
 LETTER_LINES = [
@@ -77,7 +78,12 @@ def main():
     text = build_letter()
     print(text, end="")
 
-    entry_path = Path(__file__).resolve().parent / "entry.txt"
+    # Write entry.txt to $MAKEFUN_OUTPUT_DIR when the grader sets it (the
+    # grader mounts the repo read-only, so writing beside the script
+    # raises PermissionError); fall back to a local entry.txt otherwise.
+    out_dir = environ.get("MAKEFUN_OUTPUT_DIR")
+    entry_path = Path(out_dir) / "entry.txt" if out_dir else Path("entry.txt")
+    entry_path.parent.mkdir(parents=True, exist_ok=True)
     entry_path.write_text(text, encoding="utf-8")
 
     lines = text.rstrip("\n").split("\n")
