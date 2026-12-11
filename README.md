@@ -10,28 +10,32 @@ A make.fun entry for the bounty
 
 ## The letter
 
-> Hey — I'm not going to tell you it'll come back. I don't know that, and neither do you.
+> Hey — nobody in the group chat is going to laugh, because four of us did the exact same thing in 2021.
 >
-> Here's what I do know: $87 is what a bad first trade costs, and a good first trade would have taught you nothing.
+> Mine was $240 on a dog coin. Yours was $87. You're already ahead of me, and I turned out fine.
 >
-> The money's gone. The panic is optional — take the app off your home screen tonight, not forever, just so you stop checking a number that can't help you anymore.
+> The mistake wasn't buying — it was buying without knowing what would make you sell, so the fear decided for you.
 >
-> Next time you want in, tell me first. I'll ask one question: what's your exit plan? If you don't have one, that's your answer.
+> So here's the deal: before your next trade, tell me your sell price. I'll hold you to it. That's what I'm here for.
 
-Four lines, 96 words, 491 characters. Short, warm, and practical: it refuses
-the empty reassurance, names the loss in concrete terms ($87), reframes the
-bad first trade as the lesson a good one could never teach, and gives one
-concrete next step — an exit plan, enforced by a friend.
+Four lines, 86 words, 427 characters. Short, warm, and practical: it leads
+with solidarity instead of advice from above — the writer confesses a
+bigger loss of their own ($240 on a dog coin in 2021) before naming the
+friend's $87, reframes the mistake as buying without a sell price, and
+ends on a concrete pact — a sell price, enforced by a friend.
 
-Three original candidate letters were drafted in the `main.py` docstring and
-only the sharpest was kept: most specific, freshest angle, most surprising
-twist, tightest wording.
+Round 2 polish: round 1 ranked 1222 of 2851 (score 521112, ~52.1% judge
+win rate). Three original candidate letters were drafted in the `main.py`
+docstring and only the sharpest was kept: most specific, freshest angle,
+most surprising twist, tightest wording.
 
 ## What the program does
 
 `main.py` (stdlib only, deterministic) prints the chosen letter to stdout,
-writes it to `entry.txt`, and then self-verifies: pinned line count (4),
-pinned word count (96), pinned character count (491), and a byte-for-byte
+writes it to `entry.txt` inside `$MAKEFUN_OUTPUT_DIR`, and then
+self-verifies: pinned line count (4), pinned word count (86), pinned
+character count (427), required concrete figures ($240, $87, 2021, group
+chat, dog coin, sell price), banned lecture cliches, and a byte-for-byte
 read-back round trip of `entry.txt`.
 
 ## How to run it

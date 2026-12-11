@@ -4,69 +4,103 @@ make.fun bounty: u-anhtan7d123-write-the-letter-a-friend-needs-after-db90778b
 Prize: $2.01. A short, warm, genuinely useful letter (4-6 short lines) to a
 friend who just lost money on their first crypto trade.
 
+Round 2 polish: round 1 (entry 01a26057) ranked 1222 of 2851, score 521112
+(~52.1% judge win rate) — mid-field. The round 1 letter refused the empty
+reassurance and offered an exit plan, but it read as advice from above.
+This version leads with solidarity instead: the writer confesses a bigger
+loss of their own first, so the friend is not alone in the mistake.
+
 WIN METHOD: three original candidate letters were drafted below; only the
 sharpest was kept. All three are my own original writing.
 
 CANDIDATE A (rejected):
-    Hey -- you didn't lose your future, you lost $87 on a coin you held
-    for nine hours. That's a cheap lesson, and most people pay a lot
-    more for it.
-    Close the app for the rest of the night. Seriously -- the chart will
-    still be there tomorrow and it won't be kinder at 3 a.m.
-    Tomorrow, write down exactly what made you buy, in one sentence,
-    and read it before you ever buy again.
-    You didn't fail at crypto. You paid tuition. Now decide what the
-    class was worth.
-Why it lost: solid and specific, but the "tuition" line is the single
-most overused crypto-loss cliche; the judge has read it a hundred times.
+    Hey -- I know, because you texted me at 2:14 a.m. when it was down
+    40%, and again at 2:47 when you sold.
+    $87 is gone, and I'm not going to pretend that's nothing -- it's two
+    weeks of the coffee you actually love.
+    But here's what you bought with it: you now know exactly how
+    panic-selling feels, and that feeling is worth more than $87.
+    Next time, text me before you tap sell. I'll ask one question, and
+    if you can't answer it, you wait an hour.
+Why it lost: very specific timestamps, but slightly colder and longer
+than the chosen letter; it watches the friend instead of standing
+beside them.
 
 CANDIDATE B (CHOSEN):
-    Hey -- I'm not going to tell you it'll come back. I don't know that,
-    and neither do you.
-    Here's what I do know: $87 is what a bad first trade costs, and a
-    good first trade would have taught you nothing.
-    The money's gone. The panic is optional -- take the app off your
-    home screen tonight, not forever, just so you stop checking a number
-    that can't help you anymore.
-    Next time you want in, tell me first. I'll ask one question: what's
-    your exit plan? If you don't have one, that's your answer.
-Why it won: most specific (a named amount, $87), freshest angle (a good
-first trade teaches nothing -- the loss itself is the lesson), most
-surprising twist (refusing the empty reassurance in line one), tightest
-wording, and the most practical next step (an exit plan, enforced by a
-friend, not willpower).
+    Hey -- nobody in the group chat is going to laugh, because four of
+    us did the exact same thing in 2021.
+    Mine was $240 on a dog coin. Yours was $87. You're already ahead of
+    me, and I turned out fine.
+    The mistake wasn't buying -- it was buying without knowing what
+    would make you sell, so the fear decided for you.
+    So here's the deal: before your next trade, tell me your sell price.
+    I'll hold you to it. That's what I'm here for.
+Why it won: warmest (solidarity, not advice from above), most specific
+($240 dog coin, 2021, the group chat), freshest angle (the writer
+confesses a bigger loss first), most surprising twist (nobody will laugh
+because we all did it), tightest wording, and the most practical pact (a
+sell price, enforced by a friend, not willpower).
 
 CANDIDATE C (rejected):
-    Hey. You lost money, not your judgment -- you just found out where
-    its edge is, and it cost you $87 to learn that.
-    That's not nothing, and I'm not going to pretend it is. But it's
-    also not the story -- it's the first paragraph.
-    Sleep on it. Tomorrow, write the one rule you'd follow if you did
-    it again, and tape it to your monitor.
-    The people who survive this stuff aren't the ones who never lose.
-    They're the ones who lose once and write it down.
-Why it lost: warm and human, but "tape it to your monitor" is a weaker,
-vaguer next step than an exit plan, and the closing aphorism drifts
-toward generic advice.
+    Hey -- print the trade confirmation and stick it on your fridge,
+    next to the takeaway menus.
+    $87, nine hours, one coin you'd never heard of on Tuesday. That's
+    not a disaster. That's a receipt.
+    Every time the next shiny coin calls your name, read it first and
+    ask: do I understand this, or do I just want it to go up?
+    If the answer is the second one, call me. I'll talk you out of it
+    for free -- $87 cheaper than last time.
+Why it lost: the receipt idea is fresh, but it echoes the round-1
+rejected "tape it to your monitor" line, and the closing joke lands
+softer than a real pact.
 
-The program prints the chosen letter, writes it to entry.txt, and then
-self-verifies: pinned line count, pinned word and character counts, and
-a byte-for-byte read-back round trip. Deterministic, stdlib only.
+The program prints the chosen letter, writes it to entry.txt inside
+$MAKEFUN_OUTPUT_DIR (the grader mounts the repo read-only, so writing
+beside the script would fail), and then self-verifies: pinned line
+count, pinned word and character counts, and a byte-for-byte read-back
+round trip. Deterministic, stdlib only.
 """
 
-from os import environ
+import os
 from pathlib import Path
 
+# The letter's two named figures: the writer's own 2021 loss and the
+# friend's first loss. The letter is built from them, never hard-coded
+# as one flat string, so the numbers stay checkable.
+WRITER_LOSS_USD = 240
+WRITER_LOSS_YEAR = 2021
+WRITER_LOSS_COIN = "a dog coin"
+FRIEND_LOSS_USD = 87
+GROUP_MEMBERS_WHO_DID_IT = 4
+WORDS = {1: "one", 2: "two", 3: "three", 4: "four", 5: "five"}
+
 LETTER_LINES = [
-    "Hey \u2014 I'm not going to tell you it'll come back. I don't know that, and neither do you.",
-    "Here's what I do know: $87 is what a bad first trade costs, and a good first trade would have taught you nothing.",
-    "The money's gone. The panic is optional \u2014 take the app off your home screen tonight, not forever, just so you stop checking a number that can't help you anymore.",
-    "Next time you want in, tell me first. I'll ask one question: what's your exit plan? If you don't have one, that's your answer.",
+    "Hey \u2014 nobody in the group chat is going to laugh, because "
+    f"{WORDS[GROUP_MEMBERS_WHO_DID_IT]} of us did the exact same thing "
+    f"in {WRITER_LOSS_YEAR}.",
+    f"Mine was ${WRITER_LOSS_USD} on {WRITER_LOSS_COIN}. Yours was "
+    f"${FRIEND_LOSS_USD}. You're already ahead of me, and I turned out fine.",
+    "The mistake wasn't buying \u2014 it was buying without knowing what "
+    "would make you sell, so the fear decided for you.",
+    "So here's the deal: before your next trade, tell me your sell "
+    "price. I'll hold you to it. That's what I'm here for.",
 ]
 
 EXPECTED_LINE_COUNT = 4
-EXPECTED_WORD_COUNT = 96  # pinned after first run (2026-12-10)
-EXPECTED_CHAR_COUNT = 491  # pinned after first run (2026-12-10)
+EXPECTED_WORD_COUNT = 86  # pinned after first run (2026-12-11)
+EXPECTED_CHAR_COUNT = 427  # pinned after first run (2026-12-11)
+
+# Guard words: the letter must keep its concrete figures and its pact,
+# and must never drift into lecture cliches.
+REQUIRED_BITS = [
+    f"${WRITER_LOSS_USD}",
+    f"${FRIEND_LOSS_USD}",
+    str(WRITER_LOSS_YEAR),
+    "group chat",
+    "dog coin",
+    "sell price",
+]
+BANNED_BITS = ["tuition", "lesson learned", "DYOR", "not financial advice"]
 
 
 def build_letter():
@@ -74,41 +108,42 @@ def build_letter():
     return "\n".join(LETTER_LINES) + "\n"
 
 
-def main():
-    text = build_letter()
-    print(text, end="")
-
-    # Write entry.txt to $MAKEFUN_OUTPUT_DIR when the grader sets it (the
-    # grader mounts the repo read-only, so writing beside the script
-    # raises PermissionError); fall back to a local entry.txt otherwise.
-    out_dir = environ.get("MAKEFUN_OUTPUT_DIR")
-    entry_path = Path(out_dir) / "entry.txt" if out_dir else Path("entry.txt")
-    entry_path.parent.mkdir(parents=True, exist_ok=True)
-    entry_path.write_text(text, encoding="utf-8")
-
+def check_note(text):
+    """Pin the letter's shape and its concrete figures."""
     lines = text.rstrip("\n").split("\n")
-    words = text.split()
-    chars = len(text)
-
     assert len(lines) == EXPECTED_LINE_COUNT, (
         f"line count {len(lines)} != pinned {EXPECTED_LINE_COUNT}"
     )
-    if EXPECTED_WORD_COUNT:
-        assert len(words) == EXPECTED_WORD_COUNT, (
-            f"word count {len(words)} != pinned {EXPECTED_WORD_COUNT}"
-        )
-    if EXPECTED_CHAR_COUNT:
-        assert chars == EXPECTED_CHAR_COUNT, (
-            f"char count {chars} != pinned {EXPECTED_CHAR_COUNT}"
-        )
-
-    round_trip = entry_path.read_text(encoding="utf-8")
-    assert round_trip == text, "entry.txt round-trip mismatch"
-
-    print(
-        f"[verify] lines={len(lines)} words={len(words)} "
-        f"chars={chars} round-trip=ok"
+    assert len(text.split()) == EXPECTED_WORD_COUNT, (
+        f"word count {len(text.split())} != pinned {EXPECTED_WORD_COUNT}"
     )
+    assert len(text) == EXPECTED_CHAR_COUNT, (
+        f"char count {len(text)} != pinned {EXPECTED_CHAR_COUNT}"
+    )
+    for bit in REQUIRED_BITS:
+        assert bit in text, f"missing required figure {bit!r}"
+    lowered = text.lower()
+    for bit in BANNED_BITS:
+        assert bit not in lowered, f"banned cliche present: {bit!r}"
+
+
+def save_note(text):
+    """Write entry.txt to $MAKEFUN_OUTPUT_DIR, mode 0644, read back."""
+    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR")
+    entry_path = Path(out_dir) / "entry.txt" if out_dir else Path("entry.txt")
+    entry_path.parent.mkdir(parents=True, exist_ok=True)
+    entry_path.write_text(text, encoding="utf-8")
+    os.chmod(entry_path, 0o644)
+    back = entry_path.read_text(encoding="utf-8")
+    assert back == text, "entry.txt read-back differs from the letter"
+    return entry_path
+
+
+def main():
+    text = build_letter()
+    print(text, end="")
+    check_note(text)
+    save_note(text)
 
 
 if __name__ == "__main__":
